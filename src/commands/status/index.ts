@@ -16,7 +16,7 @@ export default class Status extends AuthorizedCommand {
     const data = await this.api.getAccount();
 
     const table = makeTable({
-      head: ["Offer Code", "Name", "Expiry", "Data Used / Remaining"],
+      head: ["Offer Code", "Name", "Expiry", "Data Used / Remaining" , "Total"],
       colWidths: [15, 30, 15, 30],
       rows: data.active_offers.map((offer) => [
         offer.offer_code,
@@ -29,7 +29,8 @@ export default class Status extends AuthorizedCommand {
         ),
         `${formatSize(
           offer.total_amount - offer.remained_amount
-        )} / ${formatSize(offer.total_amount)}`,
+        )} / ${formatSize(offer.remained_amount)}`,
+        `${formatSize(offer.total_amount)}`
       ]),
     });
 
